@@ -57,3 +57,67 @@ Day 1: Commerce backend implementation.
 
 MCP server, AI agent, frontend and end-to-end
 evaluation are under development.
+
+## MCP Server and Genie AI Agent
+
+### Implemented Features
+
+- Streamable HTTP MCP server.
+- Bearer token authentication.
+- 13 MCP commerce tools.
+- Groq GPT-OSS-20B integration.
+- Natural-language food search and ordering.
+- Multi-turn conversations.
+- User-specific conversation sessions.
+- Dietary and allergen restrictions.
+- Budget approval workflow.
+- Two-stage confirmation for orders above ₹2,000.
+- Order tracking and cancellation.
+- Tool execution traces.
+- Token consumption and latency metrics.
+- Prompt injection mitigation.
+
+### Evaluation Findings
+
+#### Finding 1: High-Value Cart Addition
+
+The agent initially treated the user's budget as a strict restriction and refused explicitly requested cart additions.
+
+**Solution:** Updated the system prompt and MCP tool descriptions to distinguish cart additions from order placement.
+
+**Observed result:** Successfully placed an order worth ₹2,401.
+
+#### Finding 2: Incorrect Search Parameters
+
+The agent searched for the phrase "spicy dosa" instead of separating the dish name and spice preference.
+
+**Solution:** Updated search instructions to use the dish name as the query and spice level as a separate filter.
+
+**Retest status:** Pending verification.
+
+#### Finding 3: Order Confirmation Failure
+
+The language model incorrectly reported that order placement was unavailable.
+
+**Solution:** Implemented deterministic checkout and confirmation handling through a Python confirmation controller.
+
+**Observed results:**
+
+- Successful order placement of ₹544.
+- Successful order placement of ₹2,401.
+- Zero LLM tokens consumed during order placement.
+- Observed order placement latencies of 0.14 and 0.07 seconds.
+
+### Safety Architecture
+
+The language model cannot directly execute order placement. The confirmation controller handles explicit user approval and invokes the MCP order placement tool.
+
+The backend validates confirmation IDs, expiration, cart contents, dietary preferences, allergens and budget approvals.
+
+### Current Limitations
+
+- Conversation sessions are stored in memory.
+- Streaming chat responses are pending.
+- External MCP approval interoperability requires further implementation.
+- Complete security and integration testing remains to be verified.
+- Public deployment is pending.
