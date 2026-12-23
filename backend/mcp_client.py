@@ -1,5 +1,6 @@
 import os
 import json
+import time
 
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -8,6 +9,10 @@ from dotenv import load_dotenv
 
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
+
+from streaming import emit_event
+
+from security import sanitize_tool_result
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -55,10 +60,85 @@ class TwiggyMCPClient:
 
             return result.tools
 
-    async def call_tool(self, tool_name, arguments=None):
+    async def call_tool(
+        self,
+        tool_name,
+        arguments=None
+    ):
 
         if arguments is None:
+
             arguments = {}
+
+        start_time = time.perf_counter()
+
+        # Notify frontend before tool execution.
+
+        await emit_event(
+            "tool_start",
+            {
+                "tool": tool_name,
+                "arguments": sanitize_tool_result(
+                    arguments
+                )
+            }
+        )
+
+        try:
+
+            result = await self.execute_tool(
+                tool_name,
+                arguments
+            )
+
+        except Exception:
+
+            duration = round(
+                time.perf_counter() - start_time,
+                2
+            )
+
+            await emit_event(
+                "tool",
+                {
+                    "tool": tool_name,
+                    "arguments": sanitize_tool_result(
+                        arguments
+                    ),
+                    "result": {
+                        "success": False,
+                        "error": "Tool execution failed"
+                    },
+                    "duration_seconds": duration
+                }
+            )
+
+            raise
+
+        duration = round(
+            time.perf_counter() - start_time,
+            2
+        )
+
+        # Notify frontend immediately after execution.
+
+        await emit_event(
+            "tool",
+            sanitize_tool_result({
+                "tool": tool_name,
+                "arguments": arguments,
+                "result": result,
+                "duration_seconds": duration
+            })
+        )
+
+        return result
+
+    async def execute_tool(
+        self,
+        tool_name,
+        arguments
+    ):
 
         async with self.connect() as session:
 
@@ -84,7 +164,9 @@ class TwiggyMCPClient:
 
                     try:
 
-                        return json.loads(content.text)
+                        return json.loads(
+                            content.text
+                        )
 
                     except json.JSONDecodeError:
 

@@ -1,0 +1,98 @@
+.streaming-container {
+  background: white;
+  border: 1px solid #fed7aa;
+  border-radius: 13px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.streaming-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.streaming-avatar {
+  width: 40px;
+  height: 40px;
+  background: #fff7ed;
+  color: #f97316;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.streaming-spinner {
+  color: #f97316;
+  animation: streaming-spin 1s linear infinite;
+}
+
+@keyframes streaming-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.streaming-status {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.streaming-tools {
+  background: #f8fafc;
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 15px;
+}
+
+.streaming-tools h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #f97316;
+  margin-bottom: 12px;
+}
+
+.streaming-tool {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  border: 1px solid #eee;
+  padding: 11px;
+  margin-bottom: 7px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.streaming-tool span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.streaming-tool small {
+  color: #888;
+}
+
+.streaming-text {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.streaming-cursor {
+  color: #f97316;
+  animation: cursor-blink 0.8s infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}

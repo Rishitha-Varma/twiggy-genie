@@ -1,0 +1,538 @@
+.orders-container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+/* Page Header */
+
+.orders-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.orders-page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f97316;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.orders-page-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.orders-refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #fed7aa;
+  color: #f97316;
+  padding: 11px 17px;
+  border-radius: 9px;
+}
+
+.orders-spinning {
+  animation: orders-spin 1s linear infinite;
+}
+
+@keyframes orders-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Statistics */
+
+.orders-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.order-stat {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.order-stat span {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.order-stat strong {
+  font-size: 30px;
+  color: #333;
+}
+
+.order-stat .orange-text {
+  color: #f97316;
+}
+
+.order-stat .green-text {
+  color: #16a34a;
+}
+
+.order-stat .red-text {
+  color: #dc2626;
+}
+
+/* Filters */
+
+.order-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.order-filters button {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 20px;
+  color: #555;
+  font-size: 13px;
+}
+
+.order-filters button.filter-active {
+  background: #f97316;
+  border-color: #f97316;
+  color: white;
+}
+
+/* Order Cards */
+
+.orders-list {
+  display: grid;
+  gap: 20px;
+}
+
+.order-history-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 3px 10px #00000005;
+}
+
+.history-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-order-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #fff7ed;
+  color: #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.history-order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-order-info h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.history-order-info p {
+  font-size: 12px;
+  color: #888;
+  overflow-wrap: anywhere;
+}
+
+/* Status Badges */
+
+.order-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.status-placed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-accepted {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.status-preparing {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.status-out_for_delivery {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.status-delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Food Items */
+
+.history-items {
+  padding: 18px 0;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.history-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Delivery Information */
+
+.history-delivery {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.history-delivery div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.history-delivery div:last-child {
+  margin-bottom: 0;
+}
+
+.history-delivery svg {
+  color: #f97316;
+  flex-shrink: 0;
+}
+
+/* Total */
+
+.history-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-weight: 600;
+}
+
+.history-total strong {
+  font-size: 23px;
+  color: #f97316;
+}
+
+/* Action Buttons */
+
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.history-track-button,
+.history-cancel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.history-track-button {
+  background: #f97316;
+  color: white;
+  border: none;
+}
+
+.history-cancel-button {
+  background: white;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.history-track-button:hover {
+  background: #ea580c;
+}
+
+.history-cancel-button:hover {
+  background: #fef2f2;
+}
+
+/* Order Tracker */
+
+.order-tracker {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.tracker-title {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.tracker-step {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  gap: 18px;
+  padding-bottom: 28px;
+}
+
+.tracker-step:last-child {
+  padding-bottom: 0;
+}
+
+.tracker-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  background: #ddd;
+  left: 20px;
+  top: 42px;
+  bottom: 0;
+}
+
+.tracker-completed:not(:last-child)::after {
+  background: #22c55e;
+}
+
+.tracker-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracker-completed .tracker-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.tracker-current .tracker-icon {
+  background: #f97316;
+  color: white;
+  box-shadow: 0 0 0 5px #ffedd5;
+}
+
+.tracker-pending .tracker-icon {
+  background: #e5e7eb;
+  color: #9ca3af;
+}
+
+.tracker-content {
+  padding-top: 3px;
+}
+
+.tracker-content h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.tracker-content p {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.5;
+}
+
+.tracker-pending h4 {
+  color: #999;
+}
+
+.current-stage-badge {
+  display: inline-block;
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin-top: 8px;
+}
+
+/* Cancelled Tracker */
+
+.cancelled-tracker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-top: 20px;
+  background: #fef2f2;
+  border-radius: 10px;
+  color: #dc2626;
+}
+
+.cancelled-tracker p {
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+/* Empty State */
+
+.no-orders {
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  padding: 70px 20px;
+  color: #f97316;
+}
+
+.no-orders h2 {
+  color: #444;
+  margin: 20px 0 12px;
+}
+
+.no-orders p {
+  color: #888;
+  font-size: 14px;
+}
+
+.no-orders button {
+  background: #f97316;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 25px;
+  margin-top: 25px;
+}
+
+/* Messages */
+
+.orders-loading {
+  text-align: center;
+  padding: 60px;
+  color: #f97316;
+}
+
+.orders-loading p {
+  margin-top: 15px;
+  color: #777;
+}
+
+.orders-error,
+.orders-success {
+  padding: 15px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.orders-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.orders-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Live Updates */
+
+.live-update-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #888;
+  margin-top: 25px;
+}
+
+.live-update-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: live-pulse 1.5s infinite;
+}
+
+@keyframes live-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.orders-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+
+  .orders-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .orders-page-header {
+    align-items: flex-start;
+  }
+
+  .history-card-header {
+    flex-wrap: wrap;
+  }
+
+  .order-history-card {
+    padding: 15px;
+  }
+
+  .orders-page-header h1 {
+    font-size: 24px;
+  }
+
+}

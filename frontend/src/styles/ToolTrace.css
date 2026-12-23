@@ -1,0 +1,228 @@
+/* Tool Trace Container */
+
+.tool-trace {
+  margin-top: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  background: white;
+  overflow: hidden;
+}
+
+.tool-trace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 13px;
+  background: #fff7ed;
+  color: #c2410c;
+  border: none;
+}
+
+.tool-trace-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tool-count {
+  background: #f97316;
+  color: white;
+  min-width: 22px;
+  padding: 3px 7px;
+  border-radius: 15px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.tool-trace-list {
+  padding: 10px;
+}
+
+/* Individual Tool */
+
+.tool-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.tool-item:last-child {
+  margin-bottom: 0;
+}
+
+.tool-item-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: none;
+  background: white;
+  text-align: left;
+}
+
+.tool-item-header:hover {
+  background: #f8fafc;
+}
+
+.tool-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tool-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-status {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+}
+
+.tool-success-icon {
+  color: #16a34a;
+}
+
+.tool-failure-icon {
+  color: #dc2626;
+}
+
+.tool-name strong {
+  display: block;
+  color: #333;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.tool-name small {
+  display: block;
+  color: #888;
+  font-size: 10px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Status Badges */
+
+.tool-badge {
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tool-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tool-failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.tool-completed {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.tool-duration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #888;
+  font-size: 11px;
+}
+
+/* Expanded Tool Details */
+
+.tool-details {
+  padding: 13px;
+  background: #f8fafc;
+  border-top: 1px solid #eee;
+}
+
+.tool-detail-section {
+  margin-bottom: 15px;
+}
+
+.tool-detail-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.tool-detail-section pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow: auto;
+  max-height: 250px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tool-execution-number {
+  color: #999;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* Execution Metrics */
+
+.execution-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  margin-top: 5px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.metric-item svg {
+  color: #f97316;
+}
+
+@media (max-width: 600px) {
+
+  .tool-item-header {
+    flex-wrap: wrap;
+  }
+
+  .tool-item-right {
+    margin-left: 24px;
+  }
+
+  .execution-metrics {
+    gap: 5px;
+  }
+
+}
